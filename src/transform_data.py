@@ -78,9 +78,19 @@ def raname_columns(df: pd.DataFrame, columns_names: dict[str, str]) -> pd.DataFr
     logging.info(f"\n Colunas renomeadas com sucesso! - {len(df.columns)} coluna(s) renomeada(s)")
     return df
 
-    def normalize_datetime_columns(df: pd.DataFrame, columns_names: list[str]) -> pd.DataFrame:
-        logging.info(f"\n Normalizando colunas de data e hora: {columns_names}")
-        for name in columns_names:
-            df[name] = pd.to_datetime(df[name], unit='s', utc=True).dt.tz_convert('America/Bahia')
-            logging.info(f"\n Coluna '{name}' normalizada com sucesso!")
-            return df
+def normalize_datetime_columns(df: pd.DataFrame, columns_names: list[str]) -> pd.DataFrame:
+    logging.info(f"\n Normalizando colunas de data e hora: {columns_names}")
+    for name in columns_names:
+        df[name] = pd.to_datetime(df[name], unit='s', utc=True).dt.tz_convert('America/Bahia')
+    logging.info(f"\n Coluna '{name}' normalizada com sucesso!")
+    return df
+
+def data_transformation():
+    print("\n Iniciando transformação de dados...")
+    df = create_daframe(path_name)
+    df = normalize_wather_columns(df)
+    df = drop_columns(df, columns_names_to_drop)
+    df = raname_columns(df, columns_names_to_rename)
+    df = normalize_datetime_columns(df, columns_names_to_normalize_datetime)    
+    logging.info(f"\n Transformação de dados concluída com sucesso! - {len(df)} linha(s) e {len(df.columns)} coluna(s)")
+    return df
