@@ -8,7 +8,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 path_name = Path(__file__).parent.parent/'data'/'weather_data.json'
 #acima, é basicamente isso '.../data/weather_data.json' de uma forma mais profissional para evitar erros
 
-def create_daaframe(path_name:str) -> pd.DataFrame:
+def create_daframe(path_name:str) -> pd.DataFrame:
     logging.info("-> Criando Dataframe de arquivos JSON...")
     path = path_name
 
@@ -33,3 +33,11 @@ def normalize_wather_columns(df: pd.Dataframe) -> pd.Dataframe:
         })    
     df = pd.concat([df, df_wather], axis=1)
     logging.info(f"\n Colunas de 'weather' normalizadas com sucesso! - {len(df.columns)} coluna(s) adicionada(s)")
+    return df
+
+def drop_columns(df: pd.DataFrame, columns_names: list[str]) -> pd.DataFrame:
+    logging.info(f"\n Removendo colunas desnecessárias: {columns_names}")
+    df = df.drop(columns=columns_names)
+    logging.info(f"\n Colunas removidas com sucesso! - {len(df.columns)} coluna(s) restante(s)")
+    return df
+     
