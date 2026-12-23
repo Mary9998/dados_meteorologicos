@@ -37,6 +37,7 @@ columns_names_to_rename = {
         "sys.sunset": "sunset",
         # weather_id, weather_main, weather_description 
     }
+columns_names_to_normalize_datetime = ['datetime', 'sunrise', 'sunset']
 
 def create_daframe(path_name:str) -> pd.DataFrame:
     logging.info("-> Criando Dataframe de arquivos JSON...")
