@@ -7,6 +7,36 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 
 path_name = Path(__file__).parent.parent/'data'/'weather_data.json'
 #acima, é basicamente isso '.../data/weather_data.json' de uma forma mais profissional para evitar erros
+columns_names_to_drop = ['weather', 'weather_icon', 'sys.type']
+columns_names_to_rename = {
+        "base": "base",
+        "visibility": "visibility",
+        "dt": "datetime",
+        "timezone": "timezone",
+        "id": "city_id", 
+        "name": "city_name",
+        "cod": "code",
+        "coord.lon": "longitude",
+        "coord.lat": "latitude",
+        "main.temp": "temperature",
+        "main.feels_like": "feels_like",
+        "main.temp_min": "temp_min",
+        "main.temp_max": "temp_max",
+        "main.pressure": "pressure",
+        "main.humidity": "humidity",
+        "main.sea_level": "sea_level",
+        "main.grnd_level": "grnd_level",
+        "wind.speed": "wind_speed",
+        "wind.deg": "wind_deg",
+        "wind.gust": "wind_gust",
+        "clouds.all": "clouds", 
+        "sys.type": "sys_type",                 
+        "sys.id": "sys_id",                
+        "sys.country": "country",                
+        "sys.sunrise": "sunrise",                
+        "sys.sunset": "sunset",
+        # weather_id, weather_main, weather_description 
+    }
 
 def create_daframe(path_name:str) -> pd.DataFrame:
     logging.info("-> Criando Dataframe de arquivos JSON...")
@@ -40,4 +70,16 @@ def drop_columns(df: pd.DataFrame, columns_names: list[str]) -> pd.DataFrame:
     df = df.drop(columns=columns_names)
     logging.info(f"\n Colunas removidas com sucesso! - {len(df.columns)} coluna(s) restante(s)")
     return df
-     
+
+def raname_columns(df: pd.DataFrame, columns_names: dict[str, str]) -> pd.DataFrame:
+    logging.info(f"\n Renomeando colunas: {columns_names}")
+    df = df.rename(columns=columns_names)
+    logging.info(f"\n Colunas renomeadas com sucesso! - {len(df.columns)} coluna(s) renomeada(s)")
+    return df
+
+    def normalize_datetime_columns(df: pd.DataFrame, columns_names: list[str]) -> pd.DataFrame:
+        logging.info(f"\n Normalizando colunas de data e hora: {columns_names}")
+        for name in columns_names:
+            df[name] = pd.to_datetime(df[name], unit='s', utc=True).dt.tz_convert('America/Bahia')
+            logging.info(f"\n Coluna '{name}' normalizada com sucesso!")
+            return df
