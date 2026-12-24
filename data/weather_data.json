@@ -8,30 +8,30 @@
             "id": 800,
             "main": "Clear",
             "description": "clear sky",
-            "icon": "01d"
+            "icon": "01n"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": 29.17,
-        "feels_like": 28.28,
-        "temp_min": 29.17,
-        "temp_max": 29.17,
-        "pressure": 1011,
-        "humidity": 34,
-        "sea_level": 1011,
-        "grnd_level": 906
+        "temp": 25.47,
+        "feels_like": 25.2,
+        "temp_min": 25.47,
+        "temp_max": 25.47,
+        "pressure": 1012,
+        "humidity": 43,
+        "sea_level": 1012,
+        "grnd_level": 907
     },
     "visibility": 10000,
     "wind": {
-        "speed": 4.35,
-        "deg": 112,
-        "gust": 8.5
+        "speed": 2.86,
+        "deg": 124,
+        "gust": 9.02
     },
     "clouds": {
-        "all": 5
+        "all": 4
     },
-    "dt": 1798144735,
+    "dt": 1798147910,
     "sys": {
         "country": "BR",
         "sunrise": 1798100557,
