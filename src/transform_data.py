@@ -53,8 +53,8 @@ def create_daframe(path_name:str) -> pd.DataFrame:
     logging.info(f"\n Dataframe criado com {len(df)} linha(s)")
     return df
 
-def normalize_wather_columns(df: pd.Dataframe) -> pd.Dataframe:
-    df_wather = pd.jjson_normalize(df['weather'].apply(lambda x: x[0]))
+def normalize_weather_columns(df: pd.Dataframe) -> pd.Dataframe:
+    df_wather = pd.json_normalize(df['weather'].apply(lambda x: x[0]))
     #passa por cada linha da coluna weather e pega o primeiro elemento da lista (x[0]) e normaliza os dados em um dataframe separado
     df_wather = df_wather.rename(columns={
         'id': 'weather_id',
@@ -85,10 +85,10 @@ def normalize_datetime_columns(df: pd.DataFrame, columns_names: list[str]) -> pd
     logging.info(f"\n Coluna '{name}' normalizada com sucesso!")
     return df
 
-def data_transformation():
+def data_transformations():
     print("\n Iniciando transformação de dados...")
     df = create_daframe(path_name)
-    df = normalize_wather_columns(df)
+    df = normalize_weather_columns(df)
     df = drop_columns(df, columns_names_to_drop)
     df = raname_columns(df, columns_names_to_rename)
     df = normalize_datetime_columns(df, columns_names_to_normalize_datetime)    
