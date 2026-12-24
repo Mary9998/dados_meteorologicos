@@ -53,7 +53,7 @@ def create_daframe(path_name:str) -> pd.DataFrame:
     logging.info(f"\n Dataframe criado com {len(df)} linha(s)")
     return df
 
-def normalize_weather_columns(df: pd.Dataframe) -> pd.Dataframe:
+def normalize_weather_columns(df: pd.DataFrame) -> pd.DataFrame:
     df_wather = pd.json_normalize(df['weather'].apply(lambda x: x[0]))
     #passa por cada linha da coluna weather e pega o primeiro elemento da lista (x[0]) e normaliza os dados em um dataframe separado
     df_wather = df_wather.rename(columns={
