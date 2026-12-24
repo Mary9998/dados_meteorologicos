@@ -15,5 +15,20 @@ user = os.getenv('user')
 password = os.getenv('password')
 database = os.getenv('database')
 host = 'host.docker.internal' #serve para acessar o banco de dados do host a partir do container Docker, Se fose deixar apenas local, seria "localhost"
-def create_engine():
+def get_engine():
+    logging.info(f"-> Criando engine de conexão com o banco de dados em {host}:5432/{database}...")
     return create_engine(f"postgresql+psycopg2://{user}:{quote_plus(password)}@{host}:5432/{database}")
+
+engine = get_engine()
+
+def load_data(table_name: str, df):
+    df.to_sql(
+        name=table_name, 
+        con=engine, 
+        if_exists='replace', 
+        index=False)
+
+    logging.info(f"-> Dados da tabela {table_name} carregados com sucesso.")
+
+    df_check = pd.read_sql_query(f"SELECT * FROM {table_name}", con=engine)
+    logging.info(f"-> Verificação: {len(df_check)} linha(s) carregada(s) na tabela {table_name}.")  
