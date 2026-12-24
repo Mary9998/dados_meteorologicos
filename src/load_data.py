@@ -17,7 +17,7 @@ if not env_path.exists():
 user = os.getenv('user')
 password = os.getenv('password')
 database = os.getenv('database')
-host = os.getenv('host', 'localhost') #serve para acessar o banco de dados do host a partir do container Docker, Se fose deixar apenas local, seria "localhost"
+host= os.getenv('host', 'host.docker.internal') #serve para acessar o banco de dados do host a partir do container Docker, Se fose deixar apenas local, seria "localhost"
 def get_engine():
     logging.info(f"-> Criando engine de conexão com o banco de dados em {host}:5432/{database}...")
     return create_engine(f"postgresql+psycopg2://{user}:{quote_plus(password)}@{host}:5432/{database}")

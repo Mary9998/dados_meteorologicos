@@ -68,7 +68,7 @@ def normalize_weather_columns(df: pd.DataFrame) -> pd.DataFrame:
 
 def drop_columns(df: pd.DataFrame, columns_names: list[str]) -> pd.DataFrame:
     logging.info(f"\n Removendo colunas desnecessárias: {columns_names}")
-    df = df.drop(columns=columns_names)
+    df = df.drop(columns=columns_names, errors='ignore')
     logging.info(f"\n Colunas removidas com sucesso! - {len(df.columns)} coluna(s) restante(s)")
     return df
 
