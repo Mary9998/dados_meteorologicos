@@ -1,46 +1,44 @@
 {
     "coord": {
-        "lon": -38.5108,
-        "lat": -12.9711
+        "lon": -42,
+        "lat": -12
     },
     "weather": [
         {
-            "id": 802,
-            "main": "Clouds",
-            "description": "scattered clouds",
-            "icon": "03d"
+            "id": 800,
+            "main": "Clear",
+            "description": "clear sky",
+            "icon": "01d"
         }
     ],
     "base": "stations",
     "main": {
-        "temp": 30.98,
-        "feels_like": 36.11,
-        "temp_min": 30.98,
-        "temp_max": 30.98,
-        "pressure": 1014,
-        "humidity": 65,
-        "sea_level": 1014,
-        "grnd_level": 1014
+        "temp": 33.53,
+        "feels_like": 31.75,
+        "temp_min": 33.53,
+        "temp_max": 33.53,
+        "pressure": 1009,
+        "humidity": 23,
+        "sea_level": 1009,
+        "grnd_level": 905
     },
     "visibility": 10000,
     "wind": {
-        "speed": 6.31,
+        "speed": 3.69,
         "deg": 117,
-        "gust": 6.23
+        "gust": 3.15
     },
     "clouds": {
-        "all": 35
+        "all": 0
     },
-    "dt": 1798036799,
+    "dt": 1798230298,
     "sys": {
-        "type": 1,
-        "id": 8454,
         "country": "BR",
-        "sunrise": 1798013182,
-        "sunset": 1798059581
+        "sunrise": 1798186988,
+        "sunset": 1798233167
     },
     "timezone": -10800,
-    "id": 3450554,
-    "name": "Salvador",
+    "id": 3471168,
+    "name": "Estado de Bahia",
     "cod": 200
 }
