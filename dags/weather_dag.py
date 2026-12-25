@@ -18,7 +18,7 @@ API_KEY = os.getenv('API_KEY')
 url = f'https://api.openweathermap.org/data/2.5/weather?q=Bahia,BR&units=metric&appid={API_KEY}'
 
 @dag(
-    dag_id='youtube_weather_pipeline',
+    dag_id='weather_pipeline',
     default_args={
         'owner': 'airflow',
         'depends_on_past': False,
