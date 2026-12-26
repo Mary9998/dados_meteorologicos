@@ -15,7 +15,8 @@ Uma consulta à API mostra apenas o momento atual. Ao guardar os dados a cada ex
       <br><sub>Execução no Airflow</sub>
     </td>
     <td align="center" width="50%">
-      <img width="100%" height="707" alt="image" src="https://github.com/user-attachments/assets/a8b8b095-3acf-444d-90da-e7e30916bf73" />
+      <img width="100%" height="953" alt="Captura de tela 2026-12-25 215056" src="https://github.com/user-attachments/assets/f3520112-486b-44c9-8bc7-676229f4f8b5" />
+
       <br><sub>Dados no PostgreSQL</sub>
     </td>
   </tr>
