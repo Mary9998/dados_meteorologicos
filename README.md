@@ -7,6 +7,10 @@ Pipeline ETL que coleta dados de clima da API do OpenWeather de hora em hora, tr
 Uma consulta à API mostra apenas o momento atual. Ao guardar os dados a cada execução, o projeto cria um histórico que permite analisar tendências e alimentar dashboards.
 
 ## Arquitetura
+<img width="1592" height="707" alt="image" src="https://github.com/user-attachments/assets/a8b8b095-3acf-444d-90da-e7e30916bf73" />
+<img width="1835" height="961" alt="Captura de tela 2026-12-25 214902" src="https://github.com/user-attachments/assets/7089e04e-3e59-48cf-9304-9d487842b35a" />
+
+
 
 ```mermaid
 flowchart LR
